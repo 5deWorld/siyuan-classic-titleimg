@@ -1,0 +1,35 @@
+/* 经典题头图：仅作用于插件自建节点，不改动 SiYuan 任何共享控件样式 */
+
+.cti-picker {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.cti-picker > .b3-label__text {
+    flex-shrink: 0;
+    padding: 16px 16px 0;
+}
+
+.cti-cards {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 12px;
+    padding: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+
+/* 图案来自内联 style，hover 时用轮廓给出可点击反馈，避免覆盖背景色 */
+.cti-classic-card:hover,
+.cti-classic-card:focus-visible {
+    outline: 2px solid var(--b3-theme-primary);
+    outline-offset: -2px;
+}
+
+.cti-classic-tab {
+    white-space: nowrap;
+}

@@ -1,0 +1,14 @@
+{
+  "classicTab": "Classic Patterns",
+  "pickerTitle": "Classic Title Images (Legacy Built-in)",
+  "pickerHint": "All 74 CSS gradients and patterns preserved from v3.7.1. Click one to apply it as the current document's title image. The official image gallery is untouched.",
+  "cardLabel": "Classic pattern",
+  "toolbarTip": "Classic title images",
+  "noDocument": "No document found. Please open a document before choosing a title image.",
+  "setGallery": "Show a Classic Patterns category in the new cover gallery",
+  "setGalleryDesc": "After clicking the Built-in button on a title image, the gallery gets an extra Classic Patterns tab. All official image categories and upload flows remain unchanged.",
+  "setToolbar": "Show a classic patterns button on the title image toolbar",
+  "setToolbarDesc": "Adds a button to the floating title image toolbar that opens the legacy pattern picker directly.",
+  "setRandom": "Use classic patterns for the Random button",
+  "setRandomDesc": "When enabled, the dice button on a title image picks randomly from the 74 legacy CSS patterns instead of the new image covers."
+}

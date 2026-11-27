@@ -1,0 +1,29 @@
+name: Build package.zip for bazaar
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate manifest and build package.zip
+        # 打包内容里的 plugin.json 会使用真实仓库 owner，但不改写仓库中的文件
+        run: node scripts/publish.mjs --owner="${{ github.repository_owner }}" --no-manifest
+
+      - name: Attach package.zip to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/package.zip
+          generate_release_notes: true
