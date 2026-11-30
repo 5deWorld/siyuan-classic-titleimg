@@ -1,11 +1,15 @@
 {
   "name": "siyuan-classic-titleimg",
-  "author": "Silas",
-  "url": "https://github.com/YOUR_GITHUB_ID/siyuan-classic-titleimg",
+  "author": "5deWorld",
+  "url": "https://github.com/5deWorld/siyuan-classic-titleimg",
   "version": "1.0.0",
   "minAppVersion": "3.8.0",
-  "backends": ["all"],
-  "frontends": ["all"],
+  "backends": [
+    "all"
+  ],
+  "frontends": [
+    "all"
+  ],
   "displayName": {
     "default": "Classic Title Images",
     "zh_CN": "经典题头图",
