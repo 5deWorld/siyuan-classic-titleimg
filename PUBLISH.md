@@ -57,8 +57,8 @@ Release 必须满足：状态是 **Latest**（不能是 draft，也不要勾 pre
 **方式 A：自动（推荐）**。仓库里的 `.github/workflows/release.yml` 会在推 `v*` 标签时自动构建并附上 `package.zip`：
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 等 Actions 跑完，到 Releases 页确认已生成 Release 且附件是 `package.zip`。工作流会把 `github.repository_owner` 自动填进打包内容的 `url`，所以即使忘了第 0 步，Release 里的清单也是对的（但还是建议本地先跑一次，让仓库源码也正确）。
@@ -70,9 +70,9 @@ node scripts/publish.mjs --owner=你的GitHub用户名
 git add plugin.json && git commit -m "Set repository URL" && git push
 ```
 
-然后 GitHub → Releases → Draft a new release → Tag version 填 `v1.0.0` → 把 `dist/package.zip` 拖进附件区 → Publish release。
+然后 GitHub → Releases → Draft a new release → Tag version 填 `v1.1.0` → 把 `dist/package.zip` 拖进附件区 → Publish release。
 
-建议 tag 与 `plugin.json` 的 `version` 对应（`v1.0.0` ↔ `1.0.0`），虽然 PR Check 不强制，但后续 stage 索引靠 `version` 判断是否有更新。
+建议 tag 与 `plugin.json` 的 `version` 对应（`v1.1.0` ↔ `1.1.0`），虽然 PR Check 不强制，但后续 stage 索引靠 `version` 判断是否有更新。
 
 ## 第 3 步：Fork bazaar 并提交 PR
 
@@ -117,9 +117,23 @@ git add plugin.json && git commit -m "Set repository URL" && git push
 
 **不需要再提 PR**：
 
-1. 把 `plugin.json` 的 `version` 调高（如 `1.0.1`，语义化版本、不带 `v`）；
+1. 把 `plugin.json` 的 `version` 调高（如 `1.1.1`，语义化版本、不带 `v`）；
 2. 推送代码，打新 tag 并发布新 Release（附件仍是新构建的 `package.zip`）；
 3. 集市索引一般 1–3 小时内自动拉取。
+
+### 本次 1.1.0（新增 12 款扩展经典样式）
+
+本地清单已升到 `1.1.0` 并重新打包，但**集市仍分发 1.0.0**，因为 stage 索引只读 GitHub 的 Latest Release。要让新功能真正上架，需要：
+
+```bash
+git add -A
+git commit -m "feat: add 12 preview-image styles and bump to 1.1.0"
+git push origin master
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+推标签后 `release.yml` 会自动用当前源码构建 `package.zip` 并附到 `v1.1.0` Release。等 Release 变为 Latest 且状态正常，集市索引会在 1–3 小时内更新到 1.1.0。也可不推标签，手动把本地 `dist/package.zip` 上传为 `v1.1.0` Release 的附件，效果相同。
 
 若长时间没更新，多半是 `version` 忘递增，可查 bazaar 仓库里带 `stage-fail` 标签的 issue 和 Stage workflow 日志。
 

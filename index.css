@@ -33,3 +33,19 @@
 .cti-classic-tab {
     white-space: nowrap;
 }
+
+/* 独立选择器里的分组标题：在 b3-cards 网格中独占一整行 */
+.cti-group-label {
+    grid-column: 1 / -1;
+    padding: 8px 2px 2px;
+    color: var(--b3-theme-on-surface);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.cti-group-label:not(:first-child) {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--b3-theme-surface-lighter);
+}
